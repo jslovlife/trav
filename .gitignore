@@ -1,0 +1,13 @@
+node_modules
+.next
+dist
+build
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+*.xlsx
+/apps/remix-web/.cache
+/apps/remix-web/build
+/apps/api/dist

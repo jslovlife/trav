@@ -1,0 +1,880 @@
+/* ================================================
+   TRAV — Professional Travel Assistant
+   Design System v3
+   ================================================ */
+
+/* === Tokens === */
+:root {
+  color-scheme: dark;
+
+  --bg: #060c18;
+  --surface: #0c1526;
+  --surface-raised: rgba(12, 20, 38, 0.97);
+  --panel: rgba(8, 14, 26, 0.92);
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line2: rgba(255, 255, 255, 0.13);
+
+  --text: rgba(228, 238, 255, 0.96);
+  --muted: rgba(170, 195, 240, 0.62);
+  --muted2: rgba(150, 175, 220, 0.36);
+
+  /* Sky-blue accent — clear sky, ocean, travel */
+  --brand: #38bdf8;
+  --brand-dim: rgba(56, 189, 248, 0.12);
+  --brand-glow: rgba(56, 189, 248, 0.28);
+  --brand-solid: #0284c7;
+
+  --ok: #34d399;
+  --ok-dim: rgba(52, 211, 153, 0.14);
+  --ok-glow: rgba(52, 211, 153, 0.3);
+
+  --warn: #fbbf24;
+  --warn-dim: rgba(251, 191, 36, 0.14);
+
+  --danger: #fb7185;
+  --danger-dim: rgba(251, 113, 133, 0.12);
+  --danger-glow: rgba(251, 113, 133, 0.28);
+}
+
+/* === Reset === */
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  background-image: radial-gradient(ellipse 110% 60% at 50% -10%, #0f2244 0%, var(--bg) 65%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === App Layout === */
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+/* === Map Stage === */
+.mapStage {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.mapCanvasWrap,
+.mapCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* === Top App Bar === */
+.topBar {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 70;
+}
+.topBar > * { pointer-events: auto; }
+
+/* === Brand Pill (chip) === */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 7px 14px 7px 7px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.chipIcon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--brand-dim);
+  border: 1px solid var(--brand-glow);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--brand);
+}
+
+.brand { display: flex; flex-direction: column; gap: 1px; }
+.brandTitle { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
+.brandSub { font-size: 11px; color: var(--muted); }
+
+/* === Map Top Action Group === */
+.mapTopActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* === Buttons === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 130ms, border-color 130ms, transform 100ms, box-shadow 130ms;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+.btn:active { transform: translateY(0); }
+
+.btnPrimary {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.9), rgba(2, 132, 199, 0.9));
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22);
+}
+.btnPrimary:hover {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32);
+}
+
+.btnOk {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.9), rgba(16, 185, 129, 0.85));
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.18);
+}
+.btnOk:hover {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.28);
+}
+
+.btnDanger {
+  background: var(--danger-dim);
+  border-color: var(--danger-glow);
+  color: var(--danger);
+}
+.btnDanger:hover { background: rgba(251, 113, 133, 0.2); }
+
+.btnGhost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 8px 10px;
+}
+.btnGhost:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+
+.btnSm {
+  padding: 7px 11px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.btnIcon {
+  width: 36px; height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* === Segmented Control === */
+.segmentedGroup {
+  display: flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.segBtn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1;
+}
+.segBtn:hover { color: var(--text); }
+
+.segBtnActive {
+  background: var(--brand-dim);
+  border-color: var(--brand-glow);
+  color: var(--brand);
+}
+
+/* === Bottom Sheet === */
+.sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: var(--surface-raised);
+  border-top: 1px solid var(--line2);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  padding: 0 14px 100px;
+  max-height: 68vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 65;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.55);
+}
+
+.sheetPeek { max-height: 44vh; }
+
+.handle {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 10px 0 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.handleBar {
+  width: 42px; height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* === Sheet Sections === */
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.sheetTitle { font-size: 16px; font-weight: 700; }
+.sheetSub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.sheetToolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+/* === Day Selector Tabs === */
+.dayTabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+.dayTabs::-webkit-scrollbar { display: none; }
+
+.dayTab {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 120ms;
+  text-decoration: none;
+  color: var(--text);
+  white-space: nowrap;
+}
+.dayTab:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--line2); }
+.dayTabActive {
+  background: var(--brand-dim);
+  border-color: var(--brand-glow);
+  color: var(--brand);
+}
+.dayTabDate { font-size: 13px; font-weight: 700; }
+.dayTabDay { font-size: 10px; color: var(--muted); margin-top: 1px; }
+.dayTabActive .dayTabDay { color: var(--brand); opacity: 0.8; }
+
+/* === Event Timeline === */
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineItem {
+  display: flex;
+  gap: 10px;
+}
+
+.timelineAxis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  padding-top: 4px;
+}
+
+.timelineDot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--brand-dim);
+  border: 2px solid var(--brand-glow);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--brand);
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.timelineDotStart {
+  background: var(--ok-dim);
+  border-color: var(--ok-glow);
+  color: var(--ok);
+}
+
+.timelineDotEnd {
+  background: var(--danger-dim);
+  border-color: var(--danger-glow);
+  color: var(--danger);
+}
+
+.timelineConnector {
+  width: 2px;
+  flex: 1;
+  min-height: 14px;
+  background: linear-gradient(180deg, var(--line2), var(--line));
+  margin: 4px 0;
+}
+
+.timelineCard {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  transition: border-color 150ms;
+  min-width: 0;
+}
+.timelineCard:hover { border-color: var(--line2); }
+
+.timelineCardFocused {
+  border-color: var(--brand-glow) !important;
+  background: rgba(56, 189, 248, 0.06);
+  box-shadow: 0 0 0 1px var(--brand-glow);
+}
+
+/* === Event Card Content === */
+.evtTime {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+
+.evtTitle {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.evtMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.evtMetaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.evtMetaIcon {
+  width: 13px; height: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  opacity: 0.65;
+}
+
+.evtDist {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted2);
+  font-size: 11px;
+}
+
+.evtActions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+/* === Day header in "all" view === */
+.dayGroupHeader {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--brand);
+  opacity: 0.85;
+  padding: 14px 0 8px 38px;
+}
+
+/* === Add Event Form === */
+.addEvtCard {
+  background: rgba(56, 189, 248, 0.04);
+  border: 1px dashed rgba(56, 189, 248, 0.22);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.formGrid2 { display: grid; grid-template-columns: 1fr 88px 88px; gap: 8px; }
+.formGrid3 { display: grid; grid-template-columns: 1fr 130px 100px; gap: 8px; }
+
+/* === Input === */
+.input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 120ms, background 120ms;
+  font-family: inherit;
+}
+.input:focus {
+  border-color: var(--brand-glow);
+  background: rgba(56, 189, 248, 0.05);
+}
+.input::placeholder { color: var(--muted2); }
+select.input { appearance: none; cursor: pointer; }
+
+/* === Hint overlay === */
+.mapHint {
+  position: absolute;
+  left: 12px; right: 12px; top: 70px;
+  z-index: 50;
+  background: var(--danger-dim);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+  line-height: 1.45;
+}
+
+/* === Navigation Bar === */
+.nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 80;
+  padding: 0 16px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  background: rgba(6, 12, 24, 0.92);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.navInner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px 0;
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 130ms, background 130ms;
+  -webkit-tap-highlight-color: transparent;
+  border: none;
+  background: transparent;
+  letter-spacing: 0.2px;
+}
+.navItem:hover { color: var(--text); }
+.navItemActive { color: var(--brand); }
+
+.navItemIcon {
+  width: 22px; height: 22px;
+  transition: transform 130ms;
+}
+.navItemActive .navItemIcon { transform: scale(1.08); }
+
+/* kept for compat */
+.navBtn { display: flex; justify-content: center; }
+.navBtnActive { color: var(--brand); }
+
+/* === Panel Pages (non-map routes) === */
+.panelPage {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 100px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.pageSubtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* === Trip Cards === */
+.tripList { display: flex; flex-direction: column; gap: 14px; }
+
+.tripCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line2);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+}
+
+.tripCardBar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--ok));
+  border-radius: 20px 20px 0 0;
+}
+
+.tripCardName {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-top: 10px;
+}
+
+.tripCardRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badgeBrand { background: var(--brand-dim); color: var(--brand); border: 1px solid var(--brand-glow); }
+.badgeOk { background: var(--ok-dim); color: var(--ok); border: 1px solid var(--ok-glow); }
+.badgeText { color: var(--muted); font-size: 12px; }
+
+.tripOpenBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 14px;
+  background: var(--brand-dim);
+  border: 1px solid var(--brand-glow);
+  border-radius: 12px;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 120ms;
+}
+.tripOpenBtn:hover { background: rgba(56, 189, 248, 0.2); }
+
+.dayList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.dayLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 120ms;
+}
+.dayLink:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--line2); }
+.dayLinkDate { font-size: 13px; font-weight: 700; }
+.dayLinkMeta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+/* === Import Page === */
+.importCard {
+  background: rgba(56, 189, 248, 0.03);
+  border: 2px dashed rgba(56, 189, 248, 0.2);
+  border-radius: 22px;
+  padding: 30px 22px 24px;
+}
+
+.importIconWrap {
+  width: 60px; height: 60px;
+  border-radius: 18px;
+  background: var(--brand-dim);
+  border: 1px solid var(--brand-glow);
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  margin: 0 auto 18px;
+}
+
+.importTitle {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.importSub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+/* === Auth Page === */
+.authBg {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14, 100, 180, 0.2) 0%, transparent 70%);
+}
+
+.authCard {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line2);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.authLogo {
+  width: 54px; height: 54px;
+  border-radius: 16px;
+  background: var(--brand-dim);
+  border: 1px solid var(--brand-glow);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  color: var(--brand);
+}
+
+.authTitle {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+
+.authSub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+
+.formField { display: flex; flex-direction: column; gap: 5px; }
+.formLabel { font-size: 12px; font-weight: 600; color: var(--muted); }
+.stack10 { display: flex; flex-direction: column; gap: 10px; }
+.stack12 { display: flex; flex-direction: column; gap: 12px; }
+
+/* === Error / Status === */
+.error {
+  background: var(--danger-dim);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* === Status indicators (locations) === */
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.statusDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.statusOnline { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.statusConnecting { background: var(--warn); animation: pulse 1.2s ease infinite; }
+.statusIdle { background: var(--muted2); }
+.statusError { background: var(--danger); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* === AMap Markers === */
+.amapMarkerPin {
+  position: relative;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 12, 24, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.amapMarkerPinInner {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+}
+
+.amapMarkerPinStart .amapMarkerPinInner {
+  background: linear-gradient(135deg, #059669, #34d399);
+}
+
+.amapMarkerPinEnd .amapMarkerPinInner {
+  background: linear-gradient(135deg, #e11d48, #fb7185);
+}
+
+.amapMarkerPinTail {
+  position: absolute;
+  left: 50%; bottom: -8px;
+  width: 12px; height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(6, 12, 24, 0.85);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+
+/* === Legacy / compat === */
+.row {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.row + .row { margin-top: 8px; }
+.rowTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.title { font-weight: 800; font-size: 15px; }
+.meta { color: var(--muted); font-size: 12px; margin-top: 4px; white-space: pre-wrap; }
+.time { font-weight: 700; font-size: 13px; color: var(--brand); }
+
+.panelCard {
+  background: var(--surface);
+  border: 1px solid var(--line2);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.cardTitle { font-size: 18px; font-weight: 800; }
+.cardMeta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+/* === Responsive === */
+@media (max-width: 700px) {
+  .topBar { padding: 10px 12px; align-items: flex-start; }
+  .mapTopActions { flex-wrap: wrap; max-width: 58%; }
+  .sheetPeek { max-height: 38vh; }
+  .sheet { padding-bottom: 92px; }
+
+  .sheetHeader { flex-direction: column; align-items: flex-start; }
+  .sheetToolbar { flex-direction: column; align-items: stretch; }
+
+  .formGrid2 { grid-template-columns: 1fr; }
+  .formGrid3 { grid-template-columns: 1fr; }
+
+  .evtActions { flex-wrap: wrap; }
+
+  .tripCard { padding: 16px 14px; }
+  .tripCardName { font-size: 17px; }
+}

@@ -1,0 +1,10 @@
+{$CADDY_DOMAIN::80} {
+  encode gzip
+
+  @ws {
+    path /realtime*
+  }
+  reverse_proxy @ws api:8080
+
+  reverse_proxy web:3000
+}
